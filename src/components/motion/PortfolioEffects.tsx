@@ -18,7 +18,7 @@ export default function PortfolioEffects() {
     <motion.div aria-hidden="true" className="page-scroll-progress" style={{ scaleX: scrollYProgress }} />
     <nav aria-label="Section progress" className="section-progress-rail">
       <motion.span aria-hidden="true" className="section-progress-fill" style={{ scaleY: scrollYProgress }} />
-      {[["home", "Home"], ["about", "About"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"]].map(([id, label]) => <a href={`#${id}`} key={id} aria-label={`Scroll to ${label}`}><span className="progress-section-label">{label}</span><span aria-hidden="true" className="progress-section-dot" /></a>)}
+      {[["home", "Home"], ["about", "About"], ["projects", "Projects"], ["experience", "Experience"], ["services", "Services"], ["contact", "Contact"]].map(([id, label]) => <a href={`#${id}`} key={id} aria-label={`Scroll to ${label}`}><span className="progress-section-label">{label}</span><span aria-hidden="true" className="progress-section-dot" /></a>)}
     </nav>
     <AnimatePresence>
       {showTop && <motion.a href="#home" aria-label="Back to top" className="back-to-top"

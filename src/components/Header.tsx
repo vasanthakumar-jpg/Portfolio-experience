@@ -13,6 +13,7 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -49,7 +50,7 @@ const Header = () => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setIsMenuOpen(false); menuButtonRef.current?.focus(); }
     };
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const closeDesktopMenu = () => { if (desktopQuery.matches) setIsMenuOpen(false); };
     document.addEventListener("keydown", handleKeyDown);
     desktopQuery.addEventListener("change", closeDesktopMenu);
@@ -75,7 +76,7 @@ const Header = () => {
           <img src={import.meta.env.BASE_URL + "logo.png"} alt="Vasanthakumar portfolio" width={748} height={323}
             className="w-32 md:w-36 lg:w-48 object-contain" />
         </a>
-        <nav aria-label="Main navigation" className="hidden md:flex items-center space-x-2 lg:space-x-3">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-2 xl:space-x-3">
           {navItems.map(item => <a href={item.href} key={item.label} onClick={() => { setActive(item.href); setHidden(false); }}
             aria-current={active === item.href ? "location" : undefined} className="nav-link font-medium text-sm lg:text-base px-2 py-2">
             {active === item.href && <motion.span aria-hidden="true" layoutId={reducedMotion ? undefined : "nav-active"}
@@ -86,7 +87,7 @@ const Header = () => {
           <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="social-icon social-whatsapp xl:hidden"><WhatsAppIcon aria-hidden="true" size={18} /></a>
           <Button asChild className="btn-hero shimmer-button text-sm px-4 py-2 lg:px-5">{resume}</Button>
         </nav>
-        <button type="button" ref={menuButtonRef} className="md:hidden p-2 rounded-lg hover:bg-muted"
+        <button type="button" ref={menuButtonRef} className="lg:hidden p-2 rounded-lg hover:bg-muted"
           onClick={() => { setIsMenuOpen(!isMenuOpen); setHidden(false); }} aria-label="Toggle navigation menu"
           aria-expanded={isMenuOpen} aria-controls="mobile-navigation">
           {isMenuOpen ? <X aria-hidden="true" className="w-8 h-8" /> : <Menu aria-hidden="true" className="w-8 h-8" />}
@@ -96,7 +97,7 @@ const Header = () => {
     <AnimatePresence initial={false}>
       {isMenuOpen && <motion.div initial={reducedMotion ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: reducedMotion ? 0 : 24 }} transition={{ duration: reducedMotion ? 0 : 0.3 }}
-        className="mobile-nav-drawer md:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background/95 backdrop-blur-md border-t border-border/50">
+        className="mobile-nav-drawer lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background/95 backdrop-blur-md border-t border-border/50">
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="container-custom py-6">
           <div className="flex flex-col space-y-4 items-center">
             {navItems.map((item, index) => <motion.a href={item.href} key={item.label}

@@ -23,10 +23,10 @@ const Index = () => {
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <AboutSection />
-        <ServicesSection />
         <ProjectsSection />
         <ExperienceSection />
         <CourseSection />
+        <ServicesSection />
         <ContactSection />
       </main>
       <Footer />

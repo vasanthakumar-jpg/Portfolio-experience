@@ -10,8 +10,8 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({ 
-  title = "Vasanthakumar Rajendran | React & Shopify Developer",
-  description = "Front-End Developer building React interfaces and Shopify storefronts with Liquid, responsive UI, API integration, testing, and technical SEO.",
+  title = "Vasanthakumar Rajendran | Web Development & Business Services",
+  description = "Business portfolio websites, React and Shopify development, plus GST, MSME (Udyam), and trademark registration assistance. Based in Tirupur, Tamil Nadu.",
   image = profile.siteUrl + "images/vasanthakumar-profile.jpg",
   url = profile.siteUrl,
   type = "profile"

@@ -41,7 +41,11 @@
 .hero-name { margin: 0 0 1rem; font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 750; line-height: 1.08; letter-spacing: -0.035em; overflow-wrap: normal; }
 .hero-role { margin-bottom: 1.5rem; font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 500; line-height: 1.55; color: hsl(0 0% 100% / 0.95); }
 .hero-description { max-width: 36rem; margin-bottom: 0.875rem; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.8; color: hsl(0 0% 100% / 0.92); }
-.hero-service-statement { max-width: 36rem; margin-bottom: 2rem; font-size: clamp(0.9375rem, 1.15vw, 1rem); line-height: 1.7; color: hsl(0 0% 100% / 0.8); }
+.hero-business-services { margin-bottom: 1.75rem; }
+.hero-service-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hero-service-links a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.65rem; min-height: 36px; font-size: 0.65rem; color: hsl(78 66% 83%); background: hsl(160 30% 70% / 0.07); border: 1px solid hsl(160 30% 70% / 0.25); border-radius: 5px; transition: background 200ms, border-color 200ms; }
+.hero-service-links a:hover { background: hsl(160 30% 70% / 0.15); border-color: hsl(160 30% 70% / 0.65); }
+.hero-service-links a:focus-visible { outline: 2px solid hsl(78 66% 83%); outline-offset: 3px; }
 .hero-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.75rem; }
 
 #home .hero-action {

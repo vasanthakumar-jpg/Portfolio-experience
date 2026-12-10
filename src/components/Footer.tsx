@@ -12,7 +12,7 @@ const Footer = () => {
         <Reveal className="text-center">
           <h3 className="text-2xl font-bold text-gradient mb-4">{profile.name}</h3>
           <p className="text-background/70 mb-6 max-w-md mx-auto">
-            React interfaces, Shopify storefronts, and responsive e-commerce experiences.
+            Thoughtful websites, Shopify storefronts, and business registration support. Built around your next step.
           </p>
           
           <SocialIcons 
@@ -22,6 +22,7 @@ const Footer = () => {
             showAll={true}
           />
           <nav aria-label="Portfolio sections" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm mb-8">
+            <a href="#services" className="footer-link">Business Services</a>
             <a href="#projects" className="footer-link">Projects</a>
             <a href="#skills" className="footer-link">Skills</a>
             <a href="#course" className="footer-link">Certifications</a>

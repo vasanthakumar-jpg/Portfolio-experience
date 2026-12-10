@@ -2,6 +2,7 @@ import { motion, type MotionProps } from "framer-motion";
 import { ArrowRight, Atom, Download, Github, Linkedin, Mail, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/portfolio";
+import { businessPortfolioService, registrationServices } from "@/data/services";
 import "./HeroSection.css";
 import { useAnimationPreferences } from "./motion/preferences";
 import RotatingRole from "./motion/RotatingRole";
@@ -43,7 +44,15 @@ const HeroSection = () => {
             </motion.h1>
             <motion.p {...reveal(14, 2)} data-hero-reveal className="hero-role"><RotatingRole headline={profile.headline} /></motion.p>
             <motion.p {...reveal(12, 3)} data-hero-reveal className="hero-description">{profile.summary}</motion.p>
-            <motion.p {...reveal(10, 3.5)} data-hero-reveal className="hero-service-statement">I also build professional, responsive portfolio and business websites tailored to your needs and budget.</motion.p>
+            <motion.div {...reveal(10, 3.5)} data-hero-reveal className="hero-business-services">
+              <nav className="hero-service-links" aria-label="Business services">
+                {[...registrationServices, businessPortfolioService].map(service => (
+                  <a key={service.id} href={`#${service.id}`}>
+                    {service.title}<ArrowRight size={12} aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+            </motion.div>
             <motion.div {...reveal(10, 4)} data-hero-reveal className="hero-actions">
               <MagneticButton introDelay={0.4}><Button asChild className="hero-action hero-action-primary bg-white text-primary hover:bg-white">
                 <a href="#projects">View Projects<ArrowRight aria-hidden="true" className="hero-action-arrow" /></a>
@@ -95,7 +104,7 @@ const HeroSection = () => {
           </motion.div>
           </div>
         </div>
-        <a href="#about" className="hero-scroll" aria-label="Scroll to About Me">
+        <a href="#about" className="hero-scroll" aria-label="Scroll to About">
           <span className="hero-scroll-track"><span className="hero-scroll-wheel" /></span>
           <span>Scroll to explore</span>
         </a>

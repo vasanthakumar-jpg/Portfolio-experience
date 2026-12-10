@@ -40,7 +40,7 @@ try {
         assert.equal(await page.locator("#services .service-card").count(), 5);
         assert.equal(await page.locator("#services").getByRole("heading", { name: "Budget-Friendly Development", exact: true }).count(), 1);
         assert.equal(await page.locator(".hero-photo-depth.tilt-card, .cinema-cursor-ring, .cursor-glow").count(), 0);
-        if (width < 768) {
+        if (width < 1024) {
           await page.getByRole("button", { name: "Toggle navigation menu" }).click();
           assert.equal(await page.locator('#mobile-navigation a[aria-label="Chat on WhatsApp"]:visible').count(), 1);
           await page.keyboard.press("Escape");
@@ -57,7 +57,7 @@ try {
         await offset.hover({ force: true }); await page.waitForTimeout(300);
         assert.equal(await offset.evaluate(element => getComputedStyle(element).transform), beforeHover.transform);
         const whatsappLinks = page.locator('a[aria-label="Chat on WhatsApp"]');
-        assert.ok(await whatsappLinks.count() >= 3);
+        assert.ok(await whatsappLinks.count() >= (width < 1024 ? 2 : 3));
         for (const link of await whatsappLinks.all()) {
           assert.equal(await link.getAttribute("href"), "https://wa.me/917339232817");
           assert.equal(await link.getAttribute("target"), "_blank");

@@ -56,7 +56,7 @@ async function settleAnimations(page) {
 }
 
 async function revealSections(page) {
-  for (const id of ["home", "about", "services", "projects", "experience", "course", "contact"]) {
+  for (const id of ["home", "about", "projects", "experience", "course", "services", "contact"]) {
     const section = page.locator(`#${id}`);
     assert.equal(await section.count(), 1, `Section #${id} must exist exactly once`);
     await section.scrollIntoViewIfNeeded();
@@ -278,7 +278,7 @@ try {
   });
 
   await check("Desktop navigation reaches each section", async () => {
-    for (const id of ["home", "about", "projects", "experience", "contact"]) {
+    for (const id of ["home", "about", "projects", "experience", "services", "contact"]) {
       const link = page.locator(`header nav a[href="#${id}"]`).first();
       await link.click();
       await page.waitForFunction((sectionId) => {
@@ -390,7 +390,7 @@ try {
       const textareaSize = await responsivePage.locator("#contact textarea").evaluate((textarea) => Number.parseFloat(getComputedStyle(textarea).fontSize));
       assert.ok(textareaSize >= (viewport.width < 768 ? 16 : 14), "Message text must be readable without mobile input zoom");
     });
-    if (viewport.width < 768) {
+    if (viewport.width < 1024) {
       await check(`${name} navigation opens, Escape closes, and a section click closes it`, async () => {
         const toggle = responsivePage.getByRole("button", { name: "Toggle navigation menu" });
         await toggle.click();

@@ -166,8 +166,8 @@ const ContactSection = () => {
             Get In Touch
           </SectionHeading>
           <p className="text-responsive-lg text-muted-foreground max-w-3xl mx-auto">
-            Have a project in mind or just want to chat? I'd love to hear from
-            you. Let's create something amazing together.
+            Need a business website, a Shopify store, or help with GST, MSME,
+            or trademark registration? Tell me what you're planning and let's discuss the next step.
           </p>
         </Reveal>
 
@@ -221,11 +221,11 @@ const ContactSection = () => {
               <div className="text-center">
                 <MessageCircle aria-hidden="true" className="chat-float w-12 h-12 text-primary mx-auto mb-4" />
                 <h4 className="font-semibold mb-2 text-responsive-sm">
-                  Let's Talk Development
+                  Let's Talk Business
                 </h4>
                 <p className="text-muted-foreground text-responsive-xs mb-4">
-                  React interfaces, Shopify storefronts, and e-commerce workflows.
-                  Get in touch to discuss your project.
+                  From business registrations to your online presence.
+                  Get in touch to discuss your requirements and a tailored quote.
                 </p>
               </div>
             </TiltCard>
