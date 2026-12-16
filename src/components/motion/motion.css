@@ -4,6 +4,13 @@
   --motion-gradient: linear-gradient(110deg, hsl(var(--motion-teal)), hsl(var(--motion-blue)));
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Keep card content inside its grid track at narrow viewport widths. */
+#projects article, .professional-work-card, .registration-card, .development-service { overflow-wrap: anywhere; min-width: 0; }
+.professional-work-card h4 { line-height: 1.5; }
+@media (max-width: 639px) {
+  #projects > .container-custom > .pravokha-scene > article,
+  #projects #walrus, #projects .project-card { padding: 1.125rem; }
+}
 ::selection { background: hsl(var(--motion-teal) / 0.22); color: hsl(var(--foreground)); }
 html { scrollbar-color: hsl(var(--motion-teal)) hsl(var(--muted)); scrollbar-width: thin; }
 ::-webkit-scrollbar { width: 7px; }

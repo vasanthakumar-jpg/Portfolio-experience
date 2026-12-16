@@ -22,6 +22,11 @@
   align-items: center;
   gap: 2.75rem;
 }
+@media (max-width: 1023px) {
+  .hero-scroll-portrait { grid-row: 1; }
+  .hero-scroll-copy { grid-row: 2; }
+  #home.hero-premium { min-height: auto; padding-top: 7rem; }
+}
 .hero-ambient-layer { position: absolute; inset: 0; pointer-events: none; }
 #home[data-hero-ready="false"] .hero-identity, #home[data-hero-ready="false"] .hero-word::after, #home[data-hero-ready="false"] .hero-scroll-wheel { animation-play-state: paused; }
 .hero-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }

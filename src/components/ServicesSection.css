@@ -8,6 +8,10 @@
   background: hsl(60 20% 97%);
   color: hsl(var(--business-ink));
 }
+.business-portfolio-feature > *, .business-section-intro > *, .business-process > * { min-width: 0; }
+.business-portfolio-copy, .business-intro-aside { overflow-wrap: anywhere; }
+.business-preview { max-width: 100%; overflow: clip; }
+.business-primary-link { max-width: 100%; flex-wrap: wrap; }
 .business-section-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; margin-bottom: 2.75rem; }
 #services h2 { font-size: clamp(2.4rem, 4.5vw, 4.2rem); letter-spacing: -0.055em; line-height: 1.1; font-weight: 650; }
 .business-intro-aside { max-width: 24rem; justify-self: end; padding-bottom: 0.3rem; }

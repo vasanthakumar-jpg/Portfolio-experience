@@ -35,7 +35,7 @@ const ProjectsSection = () => {
           </div>
           <div className="rounded-xl bg-primary/5 p-4 sm:p-6 border border-primary/20 min-w-0">
             <h4 className="font-semibold mb-4">Four roles. Separate dashboards.</h4>
-            <ul className="role-stack grid grid-cols-2 gap-3">
+            <ul className="role-stack grid min-[400px]:grid-cols-2 gap-3">
               {marketplace.roles.map((role, index) => {
                 const Icon = roleIcons[index];
                 return <TiltCard as="li" key={role} delay={index * 0.1} maxTilt={3} lift={4} className="role-card bg-card rounded-xl p-3 sm:p-4 border shadow-soft min-w-0"><Icon aria-hidden="true" className="w-6 h-6 text-primary mb-3" /><p className="font-semibold text-sm sm:text-base">{role}</p><p className="text-xs text-muted-foreground mt-1">Role-based dashboard</p></TiltCard>;
@@ -66,8 +66,8 @@ const ProjectsSection = () => {
         <p className="font-semibold mb-3">{professionalWork.role}</p>
         <p className="text-muted-foreground leading-relaxed max-w-3xl mb-6">{professionalWork.description}</p>
         <ul className="flex flex-wrap gap-2 mb-8" aria-label="Walrus technologies">{professionalWork.technologies.map((technology) => <li key={technology} className="skill-chip rounded-full bg-secondary/10 px-3 py-1.5 text-sm">{technology}</li>)}</ul>
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
-          {professionalWork.areas.map((area, index) => <Reveal key={area.title} delay={index * 0.1} className="rounded-xl border bg-muted/40 p-4 min-w-0"><h4 className="font-semibold mb-3">{area.title}</h4><StaggerContainer as="ul" className="space-y-2">{area.items.map(item => <StaggerItem key={item} className="text-sm text-muted-foreground flex gap-2"><motion.span aria-hidden="true" variants={{ hidden: { opacity: 0, scale: 0.5, rotate: -20 }, visible: { opacity: 1, scale: 1, rotate: 0 } }}><Check className="w-4 h-4 shrink-0 text-secondary mt-0.5" /></motion.span><span>{item}</span></StaggerItem>)}</StaggerContainer></Reveal>)}
+        <div className="professional-work-grid grid md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
+          {professionalWork.areas.map((area, index) => <Reveal key={area.title} distance={16} delay={index * 0.06} className="professional-work-card rounded-xl border bg-muted/40 p-4 sm:p-5 min-w-0 h-full"><h4 className="font-semibold mb-3">{area.title}</h4><StaggerContainer as="ul" className="space-y-2">{area.items.map(item => <StaggerItem key={item} className="text-sm text-muted-foreground flex items-start gap-2"><motion.span aria-hidden="true" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}><Check className="w-4 h-4 shrink-0 text-secondary mt-0.5" /></motion.span><span className="min-w-0 break-words">{item}</span></StaggerItem>)}</StaggerContainer></Reveal>)}
         </div>
       </Reveal>
 

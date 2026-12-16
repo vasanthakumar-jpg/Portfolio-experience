@@ -33,7 +33,7 @@ export default function CinematicScenes() {
           scrollTrigger: { trigger: paragraph, start: "top 84%", end: "bottom 35%", scrub: cinema.scrub } }); }); });
       });
       document.querySelectorAll(".skill-scene, .certificate-scene").forEach((card, index) => {
-        reveal(card, card, { rotateX: 6, y: cinema.distance, stagger: cinema.stagger, delay: index % 3 * cinema.stagger, transformPerspective: 1000 });
+        reveal(card, card, { y: 20, stagger: cinema.stagger, delay: index % 3 * cinema.stagger });
       });
       document.querySelectorAll(".draw-checks .lucide-check, .draw-checks .lucide-circle-check-big").forEach((icon, index) => {
         reveal(icon, icon, { y: 0, clipPath: "inset(0 100% 0 0)", delay: index % 4 * cinema.stagger });

@@ -9,8 +9,8 @@ html.lenis { scroll-behavior: auto !important; }
 .cinema-light-wash { background: var(--cinema-light); }
 .cinema-teal-wash { background: linear-gradient(150deg, #f7fafc, #f1f6f4 60%, #f7fafc); opacity: 0; }
 #main-content { position: relative; z-index: 1; }
-#main-content > section:not(#home):not(#services) { background: transparent; position: relative; }
-#about { margin-top: -1px; border-radius: 38px 38px 0 0; padding-top: 100px; }
+#main-content > section:not(#home):not(#services) { background: var(--cinema-light); position: relative; }
+#about { margin-top: 0; padding-top: clamp(3.5rem, 7vw, 6rem); }
 #about .section-divider { top: 0; height: 60px; }
 .section-divider { position: absolute; top: -50px; left: 0; width: 100%; height: 70px; color: var(--cinema-light); pointer-events: none; transform-origin: bottom; }
 .split-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: .12em; margin-block: -.12em; }
